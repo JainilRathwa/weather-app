@@ -1,0 +1,184 @@
+/* Color Palette */
+:root {
+    --laser-blue: #2B59C3;
+    --regal-navy: #253C78;
+    --bright-snow: #FAFAFA;
+    --old-rose: #D88C9A;
+    --petal-pink: #C179B9;
+    
+    /* Night Theme Variables */
+    --night-bg: #0b1120;       /* Very dark navy/black */
+    --card-bg: #162032;        /* Slightly lighter dark blue for elements */
+    --text-light: #FAFAFA;     /* Bright Snow */
+    --border-color: #2B59C3;   /* Laser Blue for "brittle" contrast */
+}
+
+body {
+    background-color: var(--night-bg);
+    color: var(--text-light);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--regal-navy) !important;
+    border-bottom: 1px solid var(--laser-blue);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.navbar-brand, .nav-link {
+    color: var(--bright-snow) !important;
+}
+
+.dropdown-menu {
+    background-color: var(--card-bg);
+    border: 1px solid var(--laser-blue);
+    border-radius: 0;
+}
+
+.dropdown-item {
+    color: var(--bright-snow);
+}
+
+.dropdown-item:hover {
+    background-color: var(--regal-navy);
+    color: white;
+}
+
+/* --- SEARCH BAR (White Input, Blue Button) --- */
+.search-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+#searchForm {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    background: white; 
+    border: 1px solid #ccc;
+    border-radius: 40px; 
+    padding: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+#cityInput {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding-left: 20px;
+    color: #333; /* Dark text for readability on white */
+    border-radius: 40px 0 0 40px;
+}
+
+#cityInput::placeholder {
+    color: #666;
+}
+
+#cityInput:focus {
+    box-shadow: none; 
+    background-color: transparent;
+    color: #333;
+}
+
+/* UPDATED: Blue Background, White Text */
+.btn-search {
+    border-radius: 0 40px 40px 0;
+    padding: 0 24px; /* Slightly wider for better look */
+    border: none;
+    background-color: var(--laser-blue); /* BLUE BACKGROUND */
+    color: white; /* WHITE TEXT */
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-search:hover {
+    background-color: var(--regal-navy); /* Darker blue on hover */
+    color: white;
+}
+
+/* Section Title */
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--bright-snow);
+    margin-bottom: 1.5rem;
+}
+
+/* Cards - Brittle Night Look */
+.weather-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--regal-navy);
+    border-radius: 8px !important;
+    box-shadow: 3px 3px 0px var(--laser-blue) !important;
+    transition: transform 0.2s ease;
+}
+
+.weather-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--laser-blue);
+}
+
+.card-header h4 {
+    color: var(--bright-snow);
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.card-body h1 {
+    color: var(--bright-snow);
+}
+
+.text-body-secondary {
+    color: #aaa !important;
+}
+
+/* Card Header Colors (Uniform Regal Navy) */
+.header-min { background-color: var(--regal-navy); }
+.header-current { background-color: var(--regal-navy); }
+.header-max { background-color: var(--regal-navy); }
+
+/* Condition Visibility */
+#Condition {
+    color: var(--bright-snow) !important; 
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: block;
+    margin-top: 5px;
+}
+
+/* --- TABLE STYLING --- */
+.weather-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--regal-navy);
+    background-color: var(--card-bg) !important;
+    color: var(--bright-snow) !important;
+}
+
+.weather-table thead th {
+    background-color: var(--regal-navy) !important;
+    color: var(--bright-snow) !important;
+    border-bottom: 1px solid var(--laser-blue);
+    font-weight: 500;
+}
+
+.weather-table tbody td, 
+.weather-table tbody th {
+    background-color: var(--card-bg) !important;
+    color: var(--bright-snow) !important;
+    border-bottom: 1px solid #2a3b55; 
+    vertical-align: middle;
+}
+
+.weather-table tbody tr:hover td,
+.weather-table tbody tr:hover th {
+    background-color: #1e2a40 !important; 
+    color: white !important;
+}
+
+.weather-table tbody tr:last-child th,
+.weather-table tbody tr:last-child td {
+    border-bottom: none;
+}
