@@ -1,74 +1,76 @@
-const form = document.getElementById("searchForm");
+const apiKey = "f2f99df65cb5f814eb06e20396ac2fb5";
+// Switched to 'forecast' endpoint to get min/max trends
+const apiUrl = "https://api.openweathermap.org/data/2.5/forecast?units=metric&q=";
+
 const cityInput = document.getElementById("cityInput");
+const searchForm = document.getElementById("searchForm");
 const cityNameDisplay = document.getElementById("cityName");
 
-const options = {
-  method: "GET",
-  headers: {
-    "x-rapidapi-key": "0b52ccfbdemsh57016794a963986p1bae52jsn08e23b9aa212",
-    "x-rapidapi-host": "visual-crossing-weather.p.rapidapi.com",
-  },
-};
+// Elements to update
+const tempEl = document.getElementById("Temperature");
+const minTempEl = document.getElementById("Minimum_Temperature");
+const maxTempEl = document.getElementById("Maximum_Temperature");
+const conditionEl = document.getElementById("Condition");
 
 async function getWeather(city) {
-  cityNameDisplay.innerHTML = "Loading...";
-  try {
-    const url = `https://visual-crossing-weather.p.rapidapi.com/forecast?contentType=json&unitGroup=metric&aggregateHours=24&location=${city}&shortColumnNames=true`;
-    const response = await fetch(url, options);
-    const result = await response.json();
-    
-    if (!result.locations || Object.keys(result.locations).length === 0) {
-        throw new Error("Location not found");
-    }
+    // Show loading state
+    cityNameDisplay.innerHTML = "Loading...";
+    conditionEl.innerHTML = "...";
+    tempEl.innerHTML = "--";
 
-    const locationData = Object.values(result.locations)[0];
-    const today = locationData.values[0];
-
-    cityNameDisplay.innerHTML = `Weather Forecast (${locationData.address})`;
-    document.getElementById("Minimum_Temperature").innerHTML = today.mint;
-    document.getElementById("Maximum_Temperature").innerHTML = today.maxt;
-    document.getElementById("Temperature").innerHTML = today.temp;
-    document.getElementById("Condition").innerHTML = today.conditions || "N/A";
-  } catch (error) {
-    console.error(error);
-    cityNameDisplay.innerHTML = "City not found. Try again.";
-  }
-}
-
-async function getWeatherForTable() {
-  const cities = ["Gwalior", "Vadodara", "Mumbai", "Faridabad"];
-
-  for (const city of cities) {
     try {
-      const url = `https://visual-crossing-weather.p.rapidapi.com/forecast?contentType=json&unitGroup=metric&aggregateHours=24&location=${city}&shortColumnNames=true`;
-      const response = await fetch(url, options);
-      const result = await response.json();
-      
-      if (!result.locations) continue;
+        const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
 
-      const locationData = Object.values(result.locations)[0];
-      const today = locationData.values[0];
+        if (!response.ok) {
+            throw new Error("City not found");
+        }
 
-      const tempEl = document.getElementById(`temp_${city}`);
-      if (tempEl) {
-          tempEl.innerHTML = today.temp + "°C";
-          document.getElementById(`max_${city}`).innerHTML = today.maxt + "°C";
-          document.getElementById(`min_${city}`).innerHTML = today.mint + "°C";
-          document.getElementById(`cond_${city}`).innerHTML = today.conditions || "N/A";
-      }
-      
+        const data = await response.json();
+
+        // 1. Get City Details
+        cityNameDisplay.innerHTML = `Weather Forecast (${data.city.name}, ${data.city.country})`;
+
+        // 2. Get Current Weather (First item in the list)
+        const current = data.list[0];
+        tempEl.innerHTML = Math.round(current.main.temp);
+
+        // 3. Update Condition (Capitalize first letter)
+        const conditionText = current.weather[0].description;
+        conditionEl.innerHTML = conditionText.charAt(0).toUpperCase() + conditionText.slice(1);
+
+        // 4. Calculate True Min/Max for the next 24 hours (8 blocks of 3 hours)
+        // We look at the next 8 data points to find the highest and lowest forecasted temp
+        let minTemp = current.main.temp_min;
+        let maxTemp = current.main.temp_max;
+
+        // Loop through the next 8 items (approx 24 hours)
+        for (let i = 0; i < 8; i++) {
+            const item = data.list[i];
+            if (item.main.temp_min < minTemp) minTemp = item.main.temp_min;
+            if (item.main.temp_max > maxTemp) maxTemp = item.main.temp_max;
+        }
+
+        minTempEl.innerHTML = Math.round(minTemp);
+        maxTempEl.innerHTML = Math.round(maxTemp);
+
     } catch (error) {
-      console.error(`Could not fetch data for ${city}:`, error);
+        console.error(error);
+        cityNameDisplay.innerHTML = "City not found. Try again.";
+        tempEl.innerHTML = "--";
+        minTempEl.innerHTML = "--";
+        maxTempEl.innerHTML = "--";
+        conditionEl.innerHTML = "N/A";
     }
-  }
 }
 
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const city = cityInput.value;
-  if (city) {
-    getWeather(city);
-  }
+// Event Listener for Search
+searchForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const city = cityInput.value.trim();
+    if (city) {
+        getWeather(city);
+    }
 });
-getWeather("Gwalior"); 
-getWeatherForTable();
+
+// Load default city on startup
+//getWeather("Washington");
