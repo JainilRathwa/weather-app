@@ -73,4 +73,4 @@ searchForm.addEventListener("submit", (e) => {
 });
 
 // Load default city on startup
-//getWeather("Washington");
+getWeather("Gwalior");
